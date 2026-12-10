@@ -1,0 +1,548 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1150</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Система учёта книг в библиотеке</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="headingLabel">
+      <property name="text">
+       <string>Учёт книг в библиотеке</string>
+      </property>
+      <property name="styleSheet">
+       <string>font-size: 19px; font-weight: 600; color: #284934;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="summaryLabel">
+      <property name="text">
+       <string>Сводка библиотеки</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabs">
+      <widget class="QWidget" name="booksTab">
+       <attribute name="title">
+        <string>Книги</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="booksLayout">
+        <item>
+         <widget class="QLineEdit" name="bookSearchEdit">
+          <property name="placeholderText">
+           <string>Поиск по названию, автору или инвентарному номеру</string>
+          </property>
+          <property name="maxLength">
+           <number>150</number>
+          </property>
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="bookRow" stretch="7,4">
+          <item>
+           <widget class="QTableWidget" name="booksTable">
+            <column>
+             <property name="text">
+              <string>Инв. №</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Название</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Автор</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Всего</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Свободно</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="bookForm">
+            <property name="title">
+             <string>Новая книга</string>
+            </property>
+            <layout class="QVBoxLayout" name="bookFormLayout">
+             <item>
+              <widget class="QLabel" name="inventoryLabel">
+               <property name="text">
+                <string>Инвентарный номер:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="inventoryEdit">
+               <property name="placeholderText">
+                <string>Например, Б-005</string>
+               </property>
+               <property name="maxLength">
+                <number>30</number>
+               </property>
+               <property name="clearButtonEnabled">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="bookTitleLabel">
+               <property name="text">
+                <string>Название:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="bookTitleEdit">
+               <property name="placeholderText">
+                <string>Название книги</string>
+               </property>
+               <property name="maxLength">
+                <number>150</number>
+               </property>
+               <property name="clearButtonEnabled">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="authorLabel">
+               <property name="text">
+                <string>Автор:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="authorEdit">
+               <property name="placeholderText">
+                <string>Фамилия и инициалы автора</string>
+               </property>
+               <property name="maxLength">
+                <number>100</number>
+               </property>
+               <property name="clearButtonEnabled">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="copiesLabel">
+               <property name="text">
+                <string>Количество экземпляров:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="copiesSpin">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>1000</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="saveBookButton">
+               <property name="text">
+                <string>Сохранить книгу</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="newBookButton">
+               <property name="text">
+                <string>Новая карточка</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="confirmBookDelete">
+               <property name="text">
+                <string>Подтверждаю удаление</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="deleteBookButton">
+               <property name="text">
+                <string>Удалить выбранную книгу</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="bookHintLabel">
+               <property name="text">
+                <string>Книгу с историей выдач удалить нельзя.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="spacer132">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="readersTab">
+       <attribute name="title">
+        <string>Читатели</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="readersLayout">
+        <item>
+         <widget class="QLineEdit" name="readerSearchEdit">
+          <property name="placeholderText">
+           <string>Поиск по ФИО или номеру читательского билета</string>
+          </property>
+          <property name="maxLength">
+           <number>150</number>
+          </property>
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="readerRow" stretch="6,5">
+          <item>
+           <widget class="QTableWidget" name="readersTable">
+            <column>
+             <property name="text">
+              <string>Билет</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Фамилия, имя, отчество</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>На руках</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="readerForm">
+            <property name="title">
+             <string>Новый читатель</string>
+            </property>
+            <layout class="QVBoxLayout" name="readerFormLayout">
+             <item>
+              <widget class="QLabel" name="ticketLabel">
+               <property name="text">
+                <string>Номер читательского билета:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="ticketEdit">
+               <property name="placeholderText">
+                <string>Например, Ч-004</string>
+               </property>
+               <property name="maxLength">
+                <number>30</number>
+               </property>
+               <property name="clearButtonEnabled">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="fullNameLabel">
+               <property name="text">
+                <string>Фамилия, имя, отчество:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="fullNameEdit">
+               <property name="placeholderText">
+                <string>Полное имя читателя</string>
+               </property>
+               <property name="maxLength">
+                <number>100</number>
+               </property>
+               <property name="clearButtonEnabled">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="saveReaderButton">
+               <property name="text">
+                <string>Сохранить читателя</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="newReaderButton">
+               <property name="text">
+                <string>Новая карточка</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="confirmReaderDelete">
+               <property name="text">
+                <string>Подтверждаю удаление</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="deleteReaderButton">
+               <property name="text">
+                <string>Удалить выбранного читателя</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="readerHintLabel">
+               <property name="text">
+                <string>Номер билета уникален. История выдач сохраняется в базе.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="spacer216">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="loansTab">
+       <attribute name="title">
+        <string>Выдачи и возврат</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="loansLayout">
+        <item>
+         <layout class="QHBoxLayout" name="loanFilters">
+          <item>
+           <widget class="QLineEdit" name="loanSearchEdit">
+            <property name="placeholderText">
+             <string>Поиск по книге, читателю или номеру билета</string>
+            </property>
+            <property name="maxLength">
+             <number>150</number>
+            </property>
+            <property name="clearButtonEnabled">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="statusFilter" />
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="loansTable">
+          <column>
+           <property name="text">
+            <string>Книга</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Читатель</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Выдана</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Вернуть до</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Возвращена</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Статус</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="loanForm">
+          <property name="title">
+           <string>Новая выдача</string>
+          </property>
+          <layout class="QGridLayout" name="loanFormLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="loanBookLabel">
+             <property name="text">
+              <string>Книга:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="loanBookCombo" />
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="loanReaderLabel">
+             <property name="text">
+              <string>Читатель:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QComboBox" name="loanReaderCombo" />
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="issueDateLabel">
+             <property name="text">
+              <string>Дата выдачи:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDateEdit" name="issueDateEdit">
+             <property name="displayFormat">
+              <string>dd.MM.yyyy</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="dueDateLabel">
+             <property name="text">
+              <string>Вернуть до:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QDateEdit" name="dueDateEdit">
+             <property name="displayFormat">
+              <string>dd.MM.yyyy</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QPushButton" name="issueButton">
+             <property name="text">
+              <string>Выдать книгу</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="3">
+            <widget class="QPushButton" name="returnButton">
+             <property name="text">
+              <string>Вернуть выбранную книгу</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="loanHintLabel">
+          <property name="text">
+           <string>Одна выдача — один экземпляр. Для возврата выберите строку в таблице. История сохраняется.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="messageLabel">
+      <property name="text">
+       <string>Данные загружаются…</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+      <property name="minimumHeight">
+       <number>38</number>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="dataPathLabel">
+      <property name="text">
+       <string>Файл данных:</string>
+      </property>
+      <property name="styleSheet">
+       <string>font-size: 10px; color: #666666;</string>
+      </property>
+      <property name="textInteractionFlags">
+       <set>Qt::TextSelectableByMouse</set>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>
