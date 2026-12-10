@@ -1,0 +1,14 @@
+/build*/
+/coverage*/
+/.idea/
+/.vscode/
+*.user
+*.o
+*.a
+*.exe
+*.dll
+*.gcda
+*.gcno
+*.gcov
+library.json
+library.lock
