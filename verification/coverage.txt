@@ -1,0 +1,13 @@
+Coverage measurement: GCC/gcov 7.3.0, Debug, --coverage -O0 -g.
+Scope: src/librarymodel.cpp only (library_logic target).
+Executed lines: 271 / 275 = 98.55%.
+GUI, tests, Qt and standard library code are excluded.
+Uncovered source lines: 148, 215, 216, 290.
+Branches executed: 91.60% of 1214.
+Branches taken at least once: 63.67% of 1214.
+Header in the instrumented library unit: 4 / 4 lines (separate figure).
+Inline accessors compiled only in the uninstrumented test unit are not in this header figure.
+QtTest: 95 passed, 0 failed (93 cases/rows and initTestCase + cleanupTestCase).
+CTest: 1 / 1 test passed.
+Absolute project/build paths in delivered logs were replaced with relative names.
+Test outcomes, counters and timing were preserved.

@@ -1,0 +1,7 @@
+Test project build-coverage
+    Start 1: library_model_tests
+1/1 Test #1: library_model_tests ..............   Passed    3.89 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   3.91 sec
